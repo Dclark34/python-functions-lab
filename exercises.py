@@ -9,6 +9,9 @@
 #
 # Define your function and call it below.
 
+def calculate_area_triangle(base, height):
+    area = (base * height) / 2
+    return area
 
 
 print('Exercise 1:', calculate_area_triangle(10, 5))
@@ -25,6 +28,9 @@ print('Exercise 1:', calculate_area_triangle(10, 5))
 #
 # Define your function and call it to see the result.
 
+def simple_interest(principal, roi, years):
+    interest = (principal * roi * years) / 100
+    return interest
 
 
 print('Exercise 2:', simple_interest(1000, 5, 2))
@@ -42,6 +48,10 @@ print('Exercise 2:', simple_interest(1000, 5, 2))
 #
 # Define your function and call it to display the discounted price.
 
+def apply_discount(price, discount_percent):
+    discount = (discount_percent / 100) * price
+    new_total = price - discount
+    return new_total
 
 
 print('Exercise 3:', apply_discount(100, 25))
@@ -61,6 +71,15 @@ print('Exercise 3:', apply_discount(100, 25))
 #
 # Define the function and then call it below.
 
+def convert_temperature(temp, unit):
+    int_temp = int(temp)
+    if unit == 'C':
+        converted_to_f = (int_temp * (9/5)) + 32
+        return converted_to_f
+    if unit == 'F':
+        converted_to_c = (int_temp - 32) * (5/9)
+        return converted_to_c
+
 
 
 print('Exercise 4: Convert 0°C to Fahrenheit:', convert_temperature(0, 'C'))
@@ -77,7 +96,15 @@ print('Exercise 4: Convert 32°F to Celsius:', convert_temperature(32, 'F'))
 #
 # Define the function and then call it below.
 
-
+def sum_to(n):
+   nums = list(range(n+1))
+   print(f'This are your nums: {nums}')
+   for num in nums:
+       print(num)
+       total = sum(nums)
+       return total
+        #!DC- Could not get this to work without Sum method. not sure why my iterations were not adding each item in the list together. kept returning 0.  Might need
+        #! some additional help with iterations. Could have also been because I chose to make a list of the numbers but I figured that was the intention of the exercise. 
 
 print('Exercise 5:', sum_to(6))
 
@@ -92,9 +119,18 @@ print('Exercise 5:', sum_to(6))
 #
 # Define your function and test it with different inputs.
 
+def largest(num1, num2, num3):
+        if num1 > num2 and num1 > num3:
+            return num1
+        if num2 > num1 and num2 > num3:
+            return num2
+        if num3 > num2 and num3 > num1:
+            return num3
+        
 
 
 print('Exercise 6:', largest(1, 2, 3))
+print('Exercise 6:', largest(10, 2, 5))
 
 
 # Exercise 7: Calculate a Tip
@@ -107,9 +143,14 @@ print('Exercise 6:', largest(1, 2, 3))
 #
 # Write your function and test its output below.
 
+def calculate_tip(bill, percentage):
+    tip = bill * (percentage / 100)
+    return tip
+
 
 
 print('Exercise 7:', calculate_tip(50, 20))
+print('Exercise 7:', calculate_tip(185, 25))
 
 
 # Exercise 8: Calculate Product of Numbers
@@ -122,6 +163,12 @@ print('Exercise 7:', calculate_tip(50, 20))
 # product(2, 5, 5) should return 50.
 #
 # Define the function and call it with different sets of numbers to test.
+
+def product(*args):
+    total = 1.  #DC Total must be initialized to 1 in order to multiply the first arg. 0 will return 0. 
+    for arg in args:
+        total *= arg
+    return total
 
 
 
@@ -143,6 +190,20 @@ print('Exercise 8:', product(2, 5, 5))
 #
 # Define the function and then call it below.
 
+def basic_calculator(num1, num2, operation):
+    if operation == 'add':
+        total = num1 + num2
+    if operation == 'subtract':
+        total = num1 - num2
+    if operation == 'multiply':
+        total = num1 * num2
+    if operation == 'divide':
+        total = num1 / num2
+    return total
+
 
 
 print('Exercise 9 Result:', basic_calculator(10, 5, "subtract"))
+print('Exercise 9 Result:', basic_calculator(10, 5, "add"))
+print('Exercise 9 Result:', basic_calculator(10, 5, "divide"))
+print('Exercise 9 Result:', basic_calculator(10, 5, "multiply"))
